@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://nominatim.openstreetmap.org; base-uri 'self'; form-action 'self'; object-src 'none'">
+<title>دفتر تماس و آدرس امن</title>
+<style>
+:root{--teal:#0f766e;--teal2:#14b8a6;--blue:#2563eb;--violet:#7c3aed;--amber:#d97706;--rose:#e11d48;--dark:#0f172a;--muted:#64748b;--line:#dbe7e3;font-family:Tahoma,Arial,sans-serif;color:#18332c}
+*{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+body{width:100%;max-width:820px;margin:0 auto;padding:0 16px 28px;overflow-x:hidden;position:relative;background:radial-gradient(900px 500px at 20% -10%,#99f6e466,transparent),radial-gradient(800px 500px at 90% 0%,#bfdbfe55,transparent),linear-gradient(180deg,#f8fffe,#eef6f5);min-height:100vh;overscroll-behavior-x:none}
+button{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-size:14px;cursor:pointer;transition:.18s;font-weight:700;touch-action:manipulation}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}button:active{transform:translateY(0)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+input,textarea{width:100%;max-width:100%;padding:13px 14px;border:1.5px solid #cbd9d2;border-radius:13px;font:inherit;font-size:16px;background:#fff;outline:none;transition:.15s}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px #14b8a622}
+label{display:block;font-size:13px;margin:13px 0 6px;color:#475569;font-weight:700}
+textarea{resize:vertical;min-height:76px}
+header{background:linear-gradient(135deg,#0f766e,#0e7490 55%,#2563eb);color:#fff;padding:24px 22px;border-radius:0 0 28px 28px;margin:0 -16px 18px;box-shadow:0 14px 34px #0f766e33}
+h1{font-size:24px;margin:0 0 7px}header p{margin:0;font-size:13px;opacity:.92;line-height:1.8}
+.panel,.contact{background:linear-gradient(180deg,#ffffff,#fbfffe);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px #0f172a0d;min-width:0;max-width:100%}
+h2{font-size:17px;margin:0 0 13px;color:#0f172a}
+.primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;width:100%;margin-top:15px;box-shadow:0 8px 18px #0f766e33}
+.secondary{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.backup-btn{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;width:100%;margin-top:12px;box-shadow:0 8px 18px #7c3aed33}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions a,.actions button{flex:1 1 96px;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.call{background:linear-gradient(135deg,#059669,#10b981);color:#fff;box-shadow:0 7px 16px #05966933}.finish-btn{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;box-shadow:0 7px 16px #d9770633}.restore-btn{background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;box-shadow:0 7px 16px #2563eb33}.map{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}.gmap{background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 10px;flex-wrap:wrap}.count{font-size:12px;color:#fff;background:var(--dark);padding:5px 12px;border-radius:999px}
+.contact{position:relative;overflow:hidden}.contact::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--teal2),var(--blue))}.contact.finished-card{opacity:.82;background:linear-gradient(180deg,#f8fafc,#fff)}.contact.finished-card::before{background:linear-gradient(180deg,#f59e0b,#f97316)}.contact h3{margin:0 0 9px;font-size:18px;color:#0f172a;overflow-wrap:anywhere}
+.detail{font-size:13.5px;color:#475569;line-height:2;overflow-wrap:anywhere}.detail a{font-weight:800}.empty{text-align:center;color:#64748b;padding:28px 12px;font-size:14px;line-height:2}.small{font-size:12px;color:#64748b;line-height:1.9}.notice-error{font-size:13px;color:#be123c;min-height:20px;margin-top:8px}.notice-ok{font-size:13px;color:#047857;min-height:18px;margin-top:8px}
+.auto-box{background:linear-gradient(180deg,#f0fdf9,#fff);border:1.5px dashed #5eead4}.auto-box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.auto-box .row button{flex:1;min-width:96px}
+.how-list{margin:10px 0 0;padding-inline-start:20px;font-size:13px;line-height:2.1;color:#475569}
+.example-box{background:#fff;border:1px solid #ccfbf1;border-radius:12px;padding:11px 13px;margin-top:10px;font-size:12.5px;line-height:2;color:#115e59;white-space:pre-line;overflow-wrap:anywhere}
+.preview{background:#fff;border:1px solid #ccfbf1;border-radius:12px;padding:11px 13px;margin-top:11px;font-size:13px;line-height:2;color:#115e59;min-height:48px;box-shadow:inset 0 1px 6px #0f172a08}.preview b{color:#0f766e}.preview:empty{display:none}.missing{color:#e11d48}.hidden{display:none!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.lock-wrap{min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px 0;position:relative;width:100%;max-width:100%;overflow:hidden}
+.lock-wrap::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#fde68a55,transparent 65%);top:-70px;inset-inline-start:-70px;pointer-events:none}
+.lock-wrap::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,#5eead455,transparent 65%);bottom:-110px;inset-inline-end:-80px;pointer-events:none}
+.lock-card{width:100%;max-width:min(480px,100%);background:linear-gradient(180deg,#ffffff,#f7fffd);border:1px solid #b8e6db;border-radius:30px;padding:30px 24px 26px;box-shadow:0 24px 60px #0f172a24,0 0 0 6px #ffffff66;position:relative;z-index:1;animation:fadeUp .55s ease both;overflow:hidden}
+.lock-card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#0f766e,#d4af37,#2563eb,#d4af37,#0f766e);background-size:200% 100%;animation:shine 6s ease infinite}
+.god-phrase{text-align:center;margin:8px 0 18px;max-width:100%}
+.god-ornament{color:#d4af37;font-size:13px;letter-spacing:4px;padding-inline-start:4px;margin-bottom:10px;white-space:nowrap}
+.god-main{font-size:clamp(30px,8vw,42px);font-weight:900;line-height:1.5;background:linear-gradient(120deg,#0f766e,#b8860b,#d4af37,#2563eb,#0f766e);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;white-space:nowrap}
+.god-line{display:flex;align-items:center;gap:10px;max-width:240px;margin:12px auto 0;color:#99a3ad;font-size:14px}
+.god-line::before,.god-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#d4af37,transparent)}
+.lock-icon{width:72px;height:72px;margin:4px auto 10px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(135deg,#ccfbf1,#dbeafe);animation:floaty 3.5s ease-in-out infinite;box-shadow:inset 0 1px 0 #fff,0 10px 20px #0f172a14}
+.lock-card h1{font-size:22px;text-align:center;color:#0f172a}.lock-card p{text-align:center;font-size:13px;line-height:2;color:#64748b}
+.checkline{display:flex;align-items:center;gap:8px;font-size:13px;color:#475569;margin-top:12px;font-weight:400}.checkline input{width:auto}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.lock-btn{background:#ffffff22;color:#fff;border:1px solid #ffffff55;flex:0 0 auto;backdrop-filter:blur(4px)}
+.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:13px;padding:11px;font-size:12px;line-height:1.9;margin-top:14px}
+#bioBtn,#importBackupLockBtn{font-size:15px;padding:13px 14px}
+.phone-input{direction:ltr;text-align:right;unicode-bidi:embed}#search{direction:rtl;text-align:right;unicode-bidi:plaintext;background:#fff}.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.area-chip{background:#fff;color:#047857;border:1.5px solid #99f6e4;padding:8px 13px;border-radius:999px;font-size:13px;box-shadow:0 3px 10px #0f172a08}.area-chip.active{background:linear-gradient(135deg,var(--teal),#0891b2);color:#fff;border-color:transparent;box-shadow:0 7px 16px #0f766e33}
+.view-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#e2e8f0;padding:6px;border-radius:16px;margin-top:12px}.view-tab{background:transparent;color:#475569;padding:11px 8px;border-radius:12px;font-size:13.5px;min-width:0}.view-tab.active{background:#fff;color:#0f172a;box-shadow:0 4px 14px #0f172a1f}.view-tab.active[data-view="active"]{color:#047857}.view-tab.active[data-view="finished"]{color:#b45309}
+.group-title{background:linear-gradient(135deg,#0f172a,#134e4a);color:#fff;border-radius:14px;padding:11px 15px;margin:20px 0 11px;font-size:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 20px #0f172a22;gap:8px;flex-wrap:wrap}.group-title span:last-child{font-size:12px;opacity:.85;background:#ffffff22;padding:3px 10px;border-radius:999px}
+.area-badge{background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:4px 11px;border-radius:999px;font-size:12px;margin-bottom:9px}.status-badge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;margin-bottom:9px;margin-inline-end:6px}.status-active{background:#dcfce7;color:#166534;border:1px solid #86efac}.status-finished{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}.addr-part{display:block;margin-top:2px}.addr-part::before{content:"• "}
+.panel-collapsible{padding:0;overflow:hidden}
+.panel-collapsible>summary{list-style:none;cursor:pointer;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:16px;font-weight:800;color:#0f172a;user-select:none}
+.panel-collapsible>summary::-webkit-details-marker{display:none}
+.panel-collapsible>summary:hover{background:#f0fdf9}
+.summary-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.collapse-arrow{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;transition:transform .25s ease}
+.panel-collapsible[open] .collapse-arrow{transform:rotate(180deg);background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}
+.collapsible-body{padding:2px 18px 18px;border-top:1px solid var(--line);animation:fadeUp .3s ease both}
+.bio-status,.backup-status{background:#f0fdf9;border:1px solid #99f6e4;color:#115e59;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.9;margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:560px){
+  body{padding-inline:10px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  header{margin-inline:-10px;padding:20px 16px;border-radius:0 0 24px 24px}
+  h1{font-size:21px}
+  input,textarea{font-size:16px}
+  .panel,.contact{padding:16px 14px;border-radius:18px}
+  .actions{display:grid;grid-template-columns:1fr 1fr}
+  .actions a,.actions button{min-width:0;width:100%;padding-inline:6px;font-size:13px}
+  .auto-box .row{display:grid;grid-template-columns:1fr 1fr}
+  .auto-box .row button{min-width:0;width:100%}
+  .view-tab{font-size:12px;padding-inline:4px}
+  .lock-wrap{padding:14px 2px}
+  .lock-card{padding:26px 16px 20px;border-radius:26px}
+  .lock-card h1{font-size:20px}
+  .god-main{font-size:clamp(26px,9vw,32px)}
+  .header-row{align-items:center}
+  .group-title{font-size:13px}
+  .count{font-size:11px}
+}
+@media(max-width:360px){.view-tabs{gap:5px;padding:5px}.view-tab{font-size:11.5px}.actions a,.actions button{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div id="lockScreen" class="lock-wrap">
+  <section class="lock-card">
+    <div class="god-phrase">
+      <div class="god-ornament">✦ ✦ ✦</div>
+      <div class="god-main">فقط خدای مهربان</div>
+      <div class="god-line">✦</div>
+    </div>
+    <div class="lock-icon">🔒</div>
+    <h1>دفتر تماس امن</h1>
+    <p id="lockDesc">برای ورود، رمز عبور خود را وارد کنید.</p>
+    <form id="lockForm">
+      <label for="lockPassword">رمز عبور</label>
+      <input id="lockPassword" type="password" autocomplete="current-password" required>
+      <div id="confirmWrap" class="hidden">
+        <label for="lockPassword2">تکرار رمز عبور</label>
+        <input id="lockPassword2" type="password" autocomplete="new-password">
+      </div>
+      <label class="checkline"><input id="showLockPassword" type="checkbox"> نمایش رمز عبور</label>
+      <button class="primary" type="submit" id="unlockBtn">ورود</button>
+      <div id="lockNotice" class="notice-error" role="alert"></div>
+    </form>
+    <button class="secondary hidden" type="button" id="bioBtn" style="width:100%;margin-top:10px">👆 ورود با اثر انگشت</button>
+    <button class="backup-btn" type="button" id="importBackupLockBtn" style="width:100%;margin-top:10px">📥 وارد کردن فایل پشتیبان</button>
+    <input type="file" id="importBackupFileLock" accept=".json,application/json" class="hidden">
+    <div class="backup-status">اگر برنامه را روی آدرس امن جدید باز کرده‌اید و دفتر خالی است، فایل پشتیبان را از این‌جا وارد کنید؛ بعد همان رمز قبلی را بزنید.</div>
+    <div class="warn">اطلاعات مخاطبان با رمز شما رمزگذاری می‌شود. اگر رمز عبور را فراموش کنید، داده‌های رمزگذاری‌شده قابل بازیابی نخواهد بود؛ پس رمز را در جای امنی نگه دارید.</div>
+  </section>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="header-row">
+    <div><h1>📇 دفتر تماس و آدرس</h1><p>مخاطبان شما به‌صورت رمزگذاری‌شده در همین مرورگر نگه‌داری می‌شوند.</p></div>
+    <button class="lock-btn" type="button" id="lockBtn">🔒 قفل</button>
+  </div>
+</header>
+
+<section class="panel auto-box">
+  <h2>✨ تشخیص خودکار نام، شماره و آدرس</h2>
+  <p class="small" style="margin:0">متن هر مخاطب را همین‌جا بچسبانید؛ برنامه نام، شماره، منطقه و آدرس را پیدا می‌کند و فرم را پر می‌کند. بعد فقط کافی است «ذخیره مخاطب» را بزنید.</p>
+  <label for="rawText">متن را اینجا بچسبانید</label>
+  <textarea id="rawText" placeholder="متن را اینجا وارد یا بچسبانید..."></textarea>
+  <div class="row">
+    <button class="primary" type="button" id="detectBtn" style="margin-top:0">تشخیص و پر کردن فرم</button>
+    <button class="secondary" type="button" id="copyBtn">کپی شماره و آدرس</button>
+    <button class="danger" type="button" id="clearBtn">حذف متن</button>
+    <button class="secondary" type="button" id="exampleBtn">📝 متن نمونه</button>
+  </div>
+  <ul class="how-list">
+    <li>برچسب‌هایی مثل «نام:»، «همراه:»، «منطقه:» و «آدرس:» را تشخیص می‌دهد.</li>
+    <li>شماره‌های فارسی و انگلیسی را به قالب ۰۹... تبدیل می‌کند.</li>
+    <li>اگر منطقه مشخص نباشد، از داخل آدرس هم حدس می‌زند.</li>
+    <li>بعد از تشخیص، فرم پایین پر می‌شود؛ اگر چیزی اشتباه بود همان‌جا اصلاحش کنید.</li>
+  </ul>
+  <div class="example-box">نمونه متن قابل تشخیص:
+نام: علی رضایی
+همراه: 09123456789
+منطقه: اقبال
+آدرس: مشهد، بلوار پیروزی، کوچه ۱۰، پلاک ۵</div>
+  <div class="preview" id="preview"></div>
+  <div id="autoNotice" class="notice-ok" role="status"></div>
+</section>
+
+<section class="panel">
+  <h2 id="formTitle">➕ افزودن مخاطب جدید</h2>
+  <form id="contactForm">
+    <input type="hidden" id="editId">
+    <label for="name">نام و نام خانوادگی</label>
+    <input id="name" autocomplete="name" placeholder="مثلاً علی رضایی" required>
+    <label for="phone">شماره تلفن</label>
+    <input id="phone" class="phone-input" dir="ltr" type="tel" inputmode="tel" autocomplete="tel" placeholder="09123456789" required>
+    <label for="area">منطقه / دسته (جداگانه)</label>
+    <input id="area" list="areaList" placeholder="مثلاً اقبال، لادن، پیروزی، وکیل آباد، برونسی، دندان پزشکان یا فارغ التحصیلان" autocomplete="off">
+    <datalist id="areaList"></datalist>
+    <label for="address">آدرس کامل</label>
+    <textarea id="address" autocomplete="street-address" placeholder="آدرس کامل را وارد کنید؛ هر بخش را با ویرگول یا خط جدید جدا بنویسید"></textarea>
+    <button class="primary" type="submit" id="saveBtn">💾 ذخیره مخاطب</button>
+    <button class="secondary" type="button" id="cancelEdit" style="display:none;width:100%;margin-top:8px">لغو ویرایش</button>
+    <div id="notice" class="notice-error" role="status"></div>
+  </form>
+</section>
+
+<details class="panel panel-collapsible" id="backupPanel">
+  <summary>
+    <span>💾 پشتیبان‌گیری و انتقال مخاطبان<span class="summary-sub">خروجی بگیرید و در آدرس امن جدید وارد کنید</span></span>
+    <span class="collapse-arrow">⌄</span>
+  </summary>
+  <div class="collapsible-body">
+    <p class="small" style="margin:10px 0 0">فایل پشتیبان شامل مخاطبان رمزگذاری‌شده و تنظیمات ورود شماست. بدون رمزتان خوانده نمی‌شود. بعد از واردکردن آن در آدرس جدید، همان رمز قبلی کار می‌کند. اثر انگشت منتقل نمی‌شود و باید در آدرس جدید دوباره فعالش کنید.</p>
+    <div class="backup-status" id="backupStatus">برای انتقال به آدرس امن: اول از این‌جا خروجی بگیرید، بعد در صفحه ورود آدرس جدید «وارد کردن فایل پشتیبان» را بزنید.</div>
+    <button class="backup-btn" type="button" id="exportBackupBtn">⬇️ دانلود فایل پشتیبان</button>
+    <button class="secondary" type="button" id="importBackupBtn" style="width:100%;margin-top:8px">📥 وارد کردن فایل پشتیبان در همین آدرس</button>
+    <input type="file" id="importBackupFileApp" accept=".json,application/json" class="hidden">
+    <div id="backupNotice" class="notice-ok" role="status"></div>
+  </div>
+</details>
+
+<details class="panel panel-collapsible" id="changePassPanel">
+  <summary>
+    <span>🔐 تغییر رمز عبور<span class="summary-sub">برای تغییر رمز، اینجا را باز کنید</span></span>
+    <span class="collapse-arrow">⌄</span>
+  </summary>
+  <div class="collapsible-body">
+    <form id="changePassForm">
+      <label for="oldPassword">رمز فعلی</label>
+      <input id="oldPassword" type="password" autocomplete="current-password" required>
+      <label for="newPassword">رمز جدید؛ حداقل ۸ نویسه</label>
+      <input id="newPassword" type="password" autocomplete="new-password" required>
+      <label for="newPassword2">تکرار رمز جدید</label>
+      <input id="newPassword2" type="password" autocomplete="new-password" required>
+      <button class="secondary" type="submit" style="width:100%;margin-top:13px">تغییر رمز و رمزگذاری مجدد اطلاعات</button>
+      <div id="changeNotice" class="notice-ok" role="status"></div>
+    </form>
+  </div>
+</details>
+
+<details class="panel panel-collapsible" id="bioPanel">
+  <summary>
+    <span>👆 ورود با اثر انگشت<span class="summary-sub">برای فعال‌سازی یا خاموش‌کردن، اینجا را باز کنید</span></span>
+    <span class="collapse-arrow">⌄</span>
+  </summary>
+  <div class="collapsible-body">
+    <p class="small" style="margin:10px 0 0">اثر انگشت فقط روی همین گوشی و همین آدرس صفحه کار می‌کند. برای فعال‌شدن باید برنامه در مرورگر Chrome با آدرس امن (`https` یا `localhost`) باز شده باشد؛ بازکردن مستقیم فایل از فایل‌منیجر یا نمایشگر داخلی برنامه، اثر انگشت را مسدود می‌کند و هیچ فایلی به‌تنهایی نمی‌تواند آن را دور بزند. اول در تنظیمات گوشی، قفل صفحه و اثر انگشت را فعال کنید.</p>
+    <div class="bio-status" id="bioStatus">در حال بررسی وضعیت حسگر...</div>
+    <form id="bioForm">
+      <label for="bioPassword">رمز فعلی؛ برای فعال‌سازی</label>
+      <input id="bioPassword" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit" id="bioEnableBtn">👆 فعال‌سازی اثر انگشت</button>
+      <button class="danger" type="button" id="bioDisableBtn" style="width:100%;margin-top:8px">خاموش‌کردن اثر انگشت</button>
+      <div id="bioNotice" class="notice-ok" role="status"></div>
+    </form>
+  </div>
+</details>
+
+<section>
+  <div class="topline"><h2 style="margin:0">👥 فهرست مخاطبان</h2><span class="count" id="count">۰ مخاطب</span></div>
+  <div class="view-tabs" id="viewTabs" role="tablist" aria-label="وضعیت مخاطبان">
+    <button type="button" class="view-tab active" data-view="all">همه <span id="cntAll"></span></button>
+    <button type="button" class="view-tab" data-view="active">● فعال <span id="cntActive"></span></button>
+    <button type="button" class="view-tab" data-view="finished">✔ خاتمه‌یافته <span id="cntFinished"></span></button>
+  </div>
+  <input id="search" placeholder="جست‌وجوی نام، شماره یا منطقه..." aria-label="جست‌وجوی مخاطبان" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="margin-top:12px">
+  <div id="areaFilters" class="filter-row" aria-label="فیلتر منطقه"></div>
+  <p class="small">با دکمه «خاتمه‌یافته» کنار تماس، مخاطب از فهرست فعال کاملاً برداشته می‌شود و مستقیم به لیست خاتمه‌یافته می‌رود. از آن‌جا با «برگشت به فعال» می‌توانید او را برگردانید.</p>
+  <div id="list" style="margin-top:12px"></div>
+</section>
+<p class="small">اطلاعات پس از ورود با کلید مشتق‌شده از رمز شما رمزگذاری می‌شود و فقط هنگام باز بودن برنامه در حافظه قرار می‌گیرد. با قفل‌کردن برنامه، اطلاعات از صفحه حذف و کلید از حافظه پاک می‌شود.</p>
+</div>
+
+<script>
+const SETTINGS_KEY="contact_book_v2_settings",DATA_KEY="contact_book_v2_data",OLD_KEY="phone_address_book_v1",VERIFY_TEXT="HOOSHA_UNLOCKED_V1",ITERATIONS=210000,BACKUP_TYPE="HOOSHA_CONTACT_BACKUP",BACKUP_VERSION=2;
+const KNOWN_AREAS=["اقبال","لادن","پیروزی","وکیل آباد","برونسی","دندان پزشکان","فارغ التحصیلان"];
+let selectedArea="__all__",selectedView="all";
+const AREA_ALIASES={"داندان پزشکان":"دندان پزشکان","دندانپزشکان":"دندان پزشکان","دندان‌پزشکان":"دندان پزشکان","وکیل‌آباد":"وکیل آباد","وکیل اباد":"وکیل آباد","فارغ‌التحصیلان":"فارغ التحصیلان","فارغالتحصیلان":"فارغ التحصیلان"};
+function normalizeAreaText(s){return String(s||"").replace(/\u200c/g," ").replace(/\s+/g," ").trim()}
+function canonicalArea(value){const raw=String(value||"").trim();if(!raw)return"";const norm=normalizeAreaText(raw);for(const k of KNOWN_AREAS)if(normalizeAreaText(k)===norm)return k;if(AREA_ALIASES[norm])return AREA_ALIASES[norm];if(AREA_ALIASES[raw])return AREA_ALIASES[raw];return raw}
+let contacts=[],settings=null,cryptoKey=null,isUnlocked=false;
+const $=id=>document.getElementById(id);const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
+function isFinished(c){return c&&c.status==="finished"}
+function formatDateFa(iso){if(!iso)return"";try{return new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(iso))}catch(e){return""}}
+function bytesToB64(bytes){let bin="",chunk=8192;for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));return btoa(bin)}
+function b64ToBytes(b64){const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes}
+function bytesToB64Url(bytes){return bytesToB64(bytes).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64UrlToBytes(s){let t=String(s||"").replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";return b64ToBytes(t)}
+async function deriveKey(password,saltBytes,extractable){const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt:saltBytes,iterations:ITERATIONS,hash:"SHA-256"},base,{name:"AES-GCM",length:256},!!extractable,["encrypt","decrypt"])}
+async function encryptText(key,text){const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,new TextEncoder().encode(text));return{iv:bytesToB64(iv),data:bytesToB64(new Uint8Array(cipher))}}
+async function decryptText(key,packet){const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(packet.iv)},key,b64ToBytes(packet.data));return new TextDecoder().decode(plain)}
+async function encryptBytes(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,bytes);return{iv:bytesToB64(iv),data:bytesToB64(new Uint8Array(cipher))}}
+async function decryptBytes(key,packet){const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64ToBytes(packet.iv)},key,b64ToBytes(packet.data));return new Uint8Array(plain)}
+async function deriveWrapKeyFromPrf(prfBytes,saltBytes){const km=await crypto.subtle.importKey("raw",prfBytes,"HKDF",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"HKDF",salt:saltBytes,info:new TextEncoder().encode("contact-book-biometric-v2")},km,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}
+async function saveAll(){if(!cryptoKey||!isUnlocked)return false;try{const packet=await encryptText(cryptoKey,JSON.stringify(contacts));localStorage.setItem(DATA_KEY,JSON.stringify(packet));return true}catch(e){return false}}
+function loadOldPlainContacts(){try{const p=JSON.parse(localStorage.getItem(OLD_KEY)||"[]");return Array.isArray(p)?p:[]}catch(e){return[]}}
+function normalizeContactsStatus(){contacts=(contacts||[]).map(c=>Object.assign({},c,{status:c&&c.status==="finished"?"finished":"active",area:canonicalArea(c&&c.area||"")}))}
+async function loadContactsData(){
+  const rawData=localStorage.getItem(DATA_KEY);
+  if(rawData){const packet=JSON.parse(rawData),parsed=JSON.parse(await decryptText(cryptoKey,packet));contacts=Array.isArray(parsed)?parsed:[];normalizeContactsStatus()}
+  else if(localStorage.getItem(OLD_KEY)){contacts=loadOldPlainContacts();normalizeContactsStatus();await saveAll();try{localStorage.removeItem(OLD_KEY)}catch(err){}}
+  else contacts=[];
+}
+function bioSupported(){return !!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create&&navigator.credentials.get)}
+function bioIsOn(){return !!(settings&&(settings.bioCredentialId)&&((settings.bioMode==="prf"&&settings.bioWrappedKey)||(settings.bioMode==="legacy"&&settings.bioKey)||(!settings.bioMode&&settings.bioKey)))}
+function bioRpId(){const h=(location.hostname||"").trim();return h||undefined}
+async function getBioDiagText(){
+  const parts=[];
+  parts.push("آدرس فعلی: "+(location.protocol||"?")+"//"+(location.hostname||"—"));
+  parts.push(window.isSecureContext?"آدرس امن: بله":"آدرس امن: نه — فایل مستقیم اثر انگشت را مسدود می‌کند؛ با https یا localhost باز کنید");
+  parts.push(bioSupported()?"پشتیبانی WebAuthn در مرورگر: هست":"پشتیبانی WebAuthn در مرورگر: نیست — از Chrome به‌روز استفاده کنید");
+  if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){
+    try{const ok=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();parts.push(ok?"حسگر اثر انگشت گوشی: در دسترس است":"حسگر اثر انگشت گوشی: در دسترس نیست — اول در تنظیمات گوشی اثر انگشت ثبت کنید")}
+    catch(e){parts.push("بررسی حسگر گوشی ممکن نشد")}
+  }
+  return parts.join(" • ");
+}
+async function renderBioStatus(){
+  const el=$("bioStatus");if(!el)return;
+  const on=bioIsOn();
+  let diag="";try{diag=await getBioDiagText()}catch(e){}
+  el.textContent=(on?"اثر انگشت روی این دستگاه فعال است؛ در صفحه ورود دکمه «ورود با اثر انگشت» نمایش داده می‌شود. ":"اثر انگشت فعال نیست. ")+diag;
+  const dis=$("bioDisableBtn");if(dis)dis.disabled=!on;
+}
+function updateLockMode(){
+  const has=!!settings;
+  $("confirmWrap").classList.toggle("hidden",has);
+  $("lockPassword").autocomplete=has?"current-password":"new-password";
+  $("unlockBtn").textContent=has?"ورود":"تنظیم رمز و ورود";
+  $("lockDesc").textContent=has?"برای ورود، رمز عبور خود را وارد کنید، با اثر انگشت وارد شوید، یا فایل پشتیبان را وارد کنید.":"برای اولین اجرا، یک رمز عبور قوی با حداقل ۸ نویسه تعیین کنید؛ یا اگر فایل پشتیبان دارید، آن را وارد کنید.";
+  const bio=$("bioBtn");if(bio)bio.classList.toggle("hidden",!(has&&bioIsOn()&&bioSupported()));
+  renderBioStatus();
+}
+function unlockUI(){isUnlocked=true;$("lockScreen").classList.add("hidden");$("app").classList.remove("hidden");$("lockForm").reset();$("showLockPassword").checked=false;$("lockPassword").type="password";$("lockPassword2").type="password";$("lockNotice").textContent="";refreshAreaList();render();renderBioStatus();$("search").focus()}
+function lockApp(){cryptoKey=null;contacts=[];isUnlocked=false;selectedArea="__all__";selectedView="all";$("app").classList.add("hidden");$("lockScreen").classList.remove("hidden");$("contactForm").reset();$("changePassForm").reset();$("bioForm").reset();const p=$("changePassPanel");if(p)p.removeAttribute("open");const bp=$("bioPanel");if(bp)bp.removeAttribute("open");const bk=$("backupPanel");if(bk)bk.removeAttribute("open");$("rawText").value="";$("preview").replaceChildren();$("autoNotice").textContent="";$("notice").textContent="";$("changeNotice").textContent="";$("lockNotice").textContent="";$("bioNotice").textContent="";const bn=$("backupNotice");if(bn)bn.textContent="";$("list").replaceChildren();$("areaFilters").replaceChildren();updateLockMode();setTimeout(()=>$("lockPassword").focus(),50)}
+$("lockBtn").addEventListener("click",lockApp);
+$("showLockPassword").addEventListener("change",e=>{const t=e.target.checked?"text":"password";$("lockPassword").type=t;$("lockPassword2").type=t});
+function clearBioFields(){settings.bioMode="";settings.bioCredentialId="";settings.bioKey="";settings.bioSalt="";settings.bioWrapIv="";settings.bioWrappedKey=""}
+function cleanSettingsForBackup(s){
+  return {salt:s.salt,verifierIv:s.verifierIv,verifierData:s.verifierData,iterations:s.iterations||ITERATIONS,bioMode:"",bioCredentialId:"",bioKey:"",bioSalt:"",bioWrapIv:"",bioWrappedKey:""};
+}
+function validateBackupObject(obj){
+  if(!obj||typeof obj!=="object")return null;
+  const st=obj.settings||obj;
+  const data=obj.data||obj.encryptedData||obj.packet;
+  if(!st||!st.salt||!st.verifierIv||!st.verifierData)return null;
+  if(!data||!data.iv||!data.data)return null;
+  if(obj.type&&obj.type!==BACKUP_TYPE)return null;
+  return {settings:cleanSettingsForBackup(st),data:{iv:String(data.iv),data:String(data.data)}};
+}
+function applyBackupObject(clean){
+  const hadExisting=!!(localStorage.getItem(SETTINGS_KEY)||localStorage.getItem(DATA_KEY));
+  if(hadExisting){
+    if(!confirm("فایل پشتیبان جایگزین اطلاعات فعلی همین آدرس شود؟ مخاطبان فعلی این آدرس با پشتیبان جایگزین می‌شوند. ادامه بدهم؟"))return false;
+  }
+  localStorage.setItem(SETTINGS_KEY,JSON.stringify(clean.settings));
+  localStorage.setItem(DATA_KEY,JSON.stringify(clean.data));
+  try{localStorage.removeItem(OLD_KEY)}catch(e){}
+  settings=JSON.parse(JSON.stringify(clean.settings));
+  cryptoKey=null;contacts=[];isUnlocked=false;
+  return true;
+}
+async function handleBackupFile(file,fromApp){
+  const fileInputLock=$("importBackupFileLock"),fileInputApp=$("importBackupFileApp");
+  const appNotice=$("backupNotice"),lockNotice=$("lockNotice");
+  try{
+    if(!file)throw new Error("no file");
+    const text=await file.text();
+    let obj=null;
+    try{obj=JSON.parse(text)}catch(e){throw new Error("bad json")}
+    const clean=validateBackupObject(obj);
+    if(!clean)throw new Error("bad backup");
+    const ok=applyBackupObject(clean);
+    if(!ok){
+      if(fromApp&&appNotice)appNotice.textContent="وارد کردن پشتیبان لغو شد.";
+      return;
+    }
+    if(fromApp){
+      lockApp();
+      const ln=$("lockNotice");ln.textContent="پشتیبان وارد شد ✓ حالا رمز همان فایل پشتیبان را وارد کنید.";
+      const bs=$("backupStatus");if(bs)bs.textContent="پشتیبان وارد شد؛ برای باز کردن مخاطبان، رمز فایل پشتیبان را در صفحه ورود بزنید.";
+    }else{
+      updateLockMode();
+      if(lockNotice)lockNotice.textContent="پشتیبان وارد شد ✓ حالا با همان رمز قبلی وارد شوید.";
+    }
+  }catch(err){
+    const msg="فایل پشتیبان معتبر نیست. فایل خروجی همین برنامه را انتخاب کنید.";
+    if(fromApp&&appNotice){appNotice.textContent=msg;appNotice.className="notice-error"}
+    else if(lockNotice)lockNotice.textContent=msg;
+  }finally{
+    if(fileInputLock)fileInputLock.value="";
+    if(fileInputApp)fileInputApp.value="";
+  }
+}
+$("importBackupLockBtn").addEventListener("click",()=>$("importBackupFileLock").click());
+$("importBackupFileLock").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];handleBackupFile(f,false)});
+$("importBackupBtn").addEventListener("click",()=>$("importBackupFileApp").click());
+$("importBackupFileApp").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];handleBackupFile(f,true)});
+$("exportBackupBtn").addEventListener("click",async()=>{
+  const notice=$("backupNotice");if(notice){notice.textContent="";notice.className="notice-ok"}
+  try{
+    if(!settings){throw new Error("no settings")}
+    const saved=await saveAll();
+    if(!saved)throw new Error("save failed");
+    const rawData=localStorage.getItem(DATA_KEY);
+    if(!rawData)throw new Error("no data");
+    const backup={type:BACKUP_TYPE,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),settings:cleanSettingsForBackup(settings),data:JSON.parse(rawData)};
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");
+    a.href=url;a.download="hoosha-contact-backup-"+stamp+".json";
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    if(notice)notice.textContent="فایل پشتیبان دانلود شد ✓ آن را امن نگه دارید؛ بدون رمزتان قابل خواندن نیست.";
+    const bs=$("backupStatus");if(bs)bs.textContent="خروجی گرفته شد. حالا در آدرس امن جدید، در صفحه ورود «وارد کردن فایل پشتیبان» را بزنید و همین فایل را انتخاب کنید.";
+  }catch(err){
+    if(notice){notice.textContent="ساختن فایل پشتیبان ممکن نشد.";notice.className="notice-error"}
+  }
+});
+
+$("lockForm").addEventListener("submit",async e=>{
+  e.preventDefault();const notice=$("lockNotice");notice.textContent="";
+  if(!window.crypto||!crypto.subtle){notice.textContent="این مرورگر یا محیط، رمزگذاری امن WebCrypto را پشتیبانی نمی‌کند.";return}
+  const password=$("lockPassword").value;
+  try{
+    if(!settings){
+      const password2=$("lockPassword2").value;
+      if(password.length<8){notice.textContent="رمز عبور باید حداقل ۸ نویسه باشد.";return}
+      if(password!==password2){notice.textContent="رمز عبور و تکرار آن یکسان نیست.";return}
+      const salt=crypto.getRandomValues(new Uint8Array(16)),key=await deriveKey(password,salt,false),verifier=await encryptText(key,VERIFY_TEXT);
+      settings={salt:bytesToB64(salt),verifierIv:verifier.iv,verifierData:verifier.data,iterations:ITERATIONS,bioMode:"",bioCredentialId:"",bioKey:"",bioSalt:"",bioWrapIv:"",bioWrappedKey:""};
+      saveSettings();cryptoKey=key;isUnlocked=true;contacts=loadOldPlainContacts();normalizeContactsStatus();
+      const saved=await saveAll();
+      if(!saved){notice.textContent="ذخیره امن اطلاعات ممکن نشد؛ فضای مرورگر را بررسی کنید.";cryptoKey=null;isUnlocked=false;return}
+      try{localStorage.removeItem(OLD_KEY)}catch(err){}
+      unlockUI();return;
+    }
+    const derived=await deriveKey(password,b64ToBytes(settings.salt),false);
+    const verified=await decryptText(derived,{iv:settings.verifierIv,data:settings.verifierData});
+    if(verified!==VERIFY_TEXT)throw new Error("bad verifier");
+    cryptoKey=derived;isUnlocked=true;await loadContactsData();unlockUI();
+  }catch(err){cryptoKey=null;isUnlocked=false;contacts=[];notice.textContent="رمز عبور نادرست است یا داده‌ها قابل باز شدن نیستند."}
+});
+async function bioAssertionWithPrf(credIdBytes,saltBytes){
+  const challenge=crypto.getRandomValues(new Uint8Array(32));
+  const pk={challenge:challenge,rpId:bioRpId(),allowCredentials:[{id:credIdBytes,type:"public-key"}],userVerification:"required",timeout:60000,extensions:{prf:{eval:{1:saltBytes}}}};
+  const assertion=await navigator.credentials.get({publicKey:pk});
+  if(!assertion)throw new Error("no assertion");
+  let prf=null;
+  try{const res=assertion.getClientExtensionResults&&assertion.getClientExtensionResults();if(res&&res.prf&&res.prf.results&&res.prf.results[1])prf=new Uint8Array(res.prf.results[1])}catch(e){}
+  return{assertion:assertion,prf:prf};
+}
+$("bioBtn").addEventListener("click",async()=>{
+  const notice=$("lockNotice");notice.textContent="";
+  if(!bioIsOn()){notice.textContent="اثر انگشت برای این دستگاه فعال نیست.";return}
+  if(!bioSupported()){notice.textContent="این مرورگر ورود با اثر انگشت را پشتیبانی نمی‌کند؛ با رمز وارد شوید.";return}
+  if(!window.crypto||!crypto.subtle){notice.textContent="این مرورگر رمزگذاری امن را پشتیبانی نمی‌کند.";return}
+  try{
+    notice.textContent="انگشتتان را روی حسگر بگذارید...";
+    const credId=b64UrlToBytes(settings.bioCredentialId);
+    let key=null;
+    if(settings.bioMode==="prf"){
+      const salt=b64ToBytes(settings.bioSalt||"");
+      const got=await bioAssertionWithPrf(credId,salt);
+      if(!got.prf||got.prf.length<16)throw new Error("prf unavailable");
+      const wrapKey=await deriveWrapKeyFromPrf(got.prf,salt);
+      const rawPw=await decryptBytes(wrapKey,{iv:settings.bioWrapIv,data:settings.bioWrappedKey});
+      key=await crypto.subtle.importKey("raw",rawPw,{name:"AES-GCM"},false,["encrypt","decrypt"]);
+    }else{
+      const challenge=crypto.getRandomValues(new Uint8Array(32));
+      const pk={challenge:challenge,rpId:bioRpId(),allowCredentials:[{id:credId,type:"public-key"}],userVerification:"required",timeout:60000};
+      const assertion=await navigator.credentials.get({publicKey:pk});
+      if(!assertion)throw new Error("no assertion");
+      key=await crypto.subtle.importKey("raw",b64ToBytes(settings.bioKey),{name:"AES-GCM"},false,["encrypt","decrypt"]);
+    }
+    const verified=await decryptText(key,{iv:settings.verifierIv,data:settings.verifierData});
+    if(verified!==VERIFY_TEXT)throw new Error("bad bio key");
+    cryptoKey=key;isUnlocked=true;await loadContactsData();unlockUI();
+  }catch(err){
+    cryptoKey=null;isUnlocked=false;contacts=[];
+    if(err&&err.name==="NotAllowedError")notice.textContent="اثر انگشت تأیید نشد؛ انگشت را دوباره بزنید یا با رمز وارد شوید.";
+    else if(location.protocol==="file:")notice.textContent="اثر انگشت در حالت فایل مستقیم کار نمی‌کند؛ برنامه را در Chrome با آدرس https یا localhost باز کنید، یا با رمز وارد شوید.";
+    else notice.textContent="ورود با اثر انگشت انجام نشد؛ با رمز عبور وارد شوید. اگر پیام داخل بخش اثر انگشت را دیده‌اید، همان علت را برطرف کنید.";
+  }
+});
+async function createBioCredential(){
+  const rpId=bioRpId();
+  if(!rpId)throw new Error("no rpId");
+  const challenge=crypto.getRandomValues(new Uint8Array(32)),userId=crypto.getRandomValues(new Uint8Array(16));
+  const base={challenge:challenge,rp:{name:"دفتر تماس امن",id:rpId},user:{id:userId,name:"contact-book-user",displayName:"کاربر دفتر تماس"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],timeout:60000,extensions:{prf:true}};
+  try{
+    const pk1=Object.assign({},base,{authenticatorSelection:{userVerification:"required",authenticatorAttachment:"platform",residentKey:"preferred",requireResidentKey:false}});
+    return await navigator.credentials.create({publicKey:pk1});
+  }catch(e1){
+    const pk2=Object.assign({},base,{authenticatorSelection:{userVerification:"required",residentKey:"preferred",requireResidentKey:false}});
+    return await navigator.credentials.create({publicKey:pk2});
+  }
+}
+$("bioForm").addEventListener("submit",async e=>{
+  e.preventDefault();const notice=$("bioNotice");notice.textContent="";
+  if(!bioSupported()){notice.textContent="این مرورگر اثر انگشت (WebAuthn) ندارد؛ Chrome به‌روز لازم است.";return}
+  if(location.protocol==="file:"){notice.textContent="فایل مستقیم باز شده و اندروید اثر انگشت را مسدود می‌کند. برنامه را در Chrome با آدرس https یا localhost باز کنید.";return}
+  if(!window.isSecureContext){notice.textContent="آدرس صفحه امن نیست؛ برنامه باید با https یا localhost باز شود.";return}
+  const password=$("bioPassword").value;
+  try{
+    const key=await deriveKey(password,b64ToBytes(settings.salt),true);
+    const verified=await decryptText(key,{iv:settings.verifierIv,data:settings.verifierData});
+    if(verified!==VERIFY_TEXT)throw new Error("bad password");
+    if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){
+      const avail=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false);
+      if(!avail){notice.textContent="حسگر اثر انگشت گوشی در دسترس نیست؛ اول در تنظیمات گوشی قفل صفحه و اثر انگشت را ثبت کنید.";return}
+    }
+    notice.textContent="حالا اثر انگشتتان را ثبت کنید...";
+    const cred=await createBioCredential();
+    if(!cred||!cred.rawId)throw new Error("no credential");
+    const credIdBytes=new Uint8Array(cred.rawId),credId=bytesToB64Url(credIdBytes);
+    const rawPw=new Uint8Array(await crypto.subtle.exportKey("raw",key));
+    clearBioFields();
+    let mode="legacy";
+    try{
+      const salt=crypto.getRandomValues(new Uint8Array(32));
+      const got=await bioAssertionWithPrf(credIdBytes,salt);
+      if(got.prf&&got.prf.length>=16){
+        const wrapKey=await deriveWrapKeyFromPrf(got.prf,salt);
+        const wrapped=await encryptBytes(wrapKey,rawPw);
+        settings.bioMode="prf";settings.bioCredentialId=credId;settings.bioSalt=bytesToB64(salt);settings.bioWrapIv=wrapped.iv;settings.bioWrappedKey=wrapped.data;settings.bioKey="";
+        mode="prf";
+      }
+    }catch(e2){mode="legacy"}
+    if(mode==="legacy"){
+      settings.bioMode="legacy";settings.bioCredentialId=credId;settings.bioKey=bytesToB64(rawPw);settings.bioSalt="";settings.bioWrapIv="";settings.bioWrappedKey="";
+    }
+    saveSettings();$("bioForm").reset();renderBioStatus();updateLockMode();
+    notice.textContent="اثر انگشت فعال شد ✓ قفل کنید و با دکمه «ورود با اثر انگشت» امتحان کنید.";
+  }catch(err){
+    if(err&&err.name==="NotAllowedError")notice.textContent="ثبت اثر انگشت انجام نشد؛ اجازه را تأیید کنید و مطمئن شوید اثر انگشت در تنظیمات گوشی ثبت شده است.";
+    else if(err&&err.message==="bad password")notice.textContent="رمز فعلی درست نیست.";
+    else notice.textContent="فعال‌سازی انجام نشد. پایین همین بخش وضعیت آدرس و حسگر را ببینید؛ برنامه باید در Chrome و با https یا localhost باز شده باشد.";
+  }
+});
+$("bioDisableBtn").addEventListener("click",()=>{
+  if(!settings)return;
+  if(!confirm("اثر انگشت خاموش شود؟ ورود فقط با رمز انجام می‌شود."))return;
+  clearBioFields();saveSettings();renderBioStatus();updateLockMode();
+  $("bioNotice").textContent="اثر انگشت خاموش شد.";
+});
+$("changePassForm").addEventListener("submit",async e=>{
+  e.preventDefault();const notice=$("changeNotice"),oldPass=$("oldPassword").value,newPass=$("newPassword").value,newPass2=$("newPassword2").value;notice.textContent="";
+  if(newPass.length<8){notice.textContent="رمز جدید باید حداقل ۸ نویسه باشد.";return}
+  if(newPass!==newPass2){notice.textContent="رمز جدید و تکرار آن یکسان نیست.";return}
+  try{
+    const oldKey=await deriveKey(oldPass,b64ToBytes(settings.salt),false);
+    const verified=await decryptText(oldKey,{iv:settings.verifierIv,data:settings.verifierData});
+    if(verified!==VERIFY_TEXT)throw new Error("bad old password");
+    const newSalt=crypto.getRandomValues(new Uint8Array(16)),newKey=await deriveKey(newPass,newSalt,false),verifier=await encryptText(newKey,VERIFY_TEXT);
+    const hadBio=bioIsOn();
+    settings={salt:bytesToB64(newSalt),verifierIv:verifier.iv,verifierData:verifier.data,iterations:ITERATIONS,bioMode:"",bioCredentialId:"",bioKey:"",bioSalt:"",bioWrapIv:"",bioWrappedKey:""};
+    saveSettings();cryptoKey=newKey;const saved=await saveAll();
+    if(!saved){notice.textContent="تغییر رمز انجام شد اما ذخیره اطلاعات ناموفق بود.";return}
+    $("changePassForm").reset();renderBioStatus();updateLockMode();
+    notice.textContent="رمز عبور با موفقیت تغییر کرد ✓"+(hadBio?" اثر انگشت خاموش شد؛ برای فعال‌سازی دوباره از بخش اثر انگشت اقدام کنید.":"");
+  }catch(err){notice.textContent="رمز فعلی نادرست است."}
+});
+function normalizeDigits(s){const faD="۰۱۲۳۴۵۶۷۸۹",arD="٠١٢٣٤٥٦٧٨٩";return String(s||"").replace(/[۰-۹]/g,d=>faD.indexOf(d)).replace(/[٠-٩]/g,d=>arD.indexOf(d))}
+function stripInvisible(s){return String(s||"").replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,"").replace(/\u00A0/g," ")}
+function canonicalIranianPhone(raw){const text=stripInvisible(normalizeDigits(String(raw==null?"":raw))).trim(),hasPlus=text.startsWith("+");let t=text.replace(/[^\d]/g,"");if(!t)return"";if(hasPlus&&t.startsWith("98"))return"0"+t.slice(2);if(t.startsWith("0098"))return"0"+t.slice(4);if(t.startsWith("98")&&t.length===12)return"0"+t.slice(2);if(t.length===10&&t.startsWith("9"))return"0"+t;return t}
+function normalizePhonesField(value){return String(value||"").split(/\s*-\s*/).map(part=>canonicalIranianPhone(part)).filter(Boolean).join(" - ")}
+function splitAddressParts(addr){return String(addr||"").split(/\n|،|,|;|\||\/|\s-\s/).map(s=>s.trim()).filter(Boolean)}
+function uniqueAreasFromContacts(){const set=new Set(KNOWN_AREAS);contacts.forEach(c=>{const a=canonicalArea(c.area||"");if(a)set.add(a);const inf=inferAreaFromAddress(c.address||"");if(inf)set.add(inf)});return Array.from(set)}
+function inferAreaFromAddress(addr){if(!addr)return"";const a=String(addr),aNorm=normalizeAreaText(a);for(const alias in AREA_ALIASES)if(a.includes(alias)||aNorm.includes(normalizeAreaText(alias)))return AREA_ALIASES[alias];for(const k of KNOWN_AREAS)if(a.includes(k)||aNorm.includes(normalizeAreaText(k)))return k;for(const c of contacts){const ar=canonicalArea(c.area||"");if(ar&&(a.includes(ar)||aNorm.includes(normalizeAreaText(ar))))return ar}return""}
+function getContactArea(c){const manual=canonicalArea(c.area||"");if(manual)return manual;return inferAreaFromAddress(c.address||"")||"بدون منطقه"}
+function refreshAreaList(){const dl=$("areaList");if(!dl)return;dl.replaceChildren();uniqueAreasFromContacts().sort((x,y)=>x.localeCompare(y,"fa")).forEach(a=>{const opt=document.createElement("option");opt.value=a;dl.appendChild(opt)})}
+function renderAreaFilters(){const container=$("areaFilters");if(!container)return;container.replaceChildren();const counts={};contacts.forEach(c=>{const a=getContactArea(c);counts[a]=(counts[a]||0)+1});const makeChip=(label,value)=>{const b=document.createElement("button");b.type="button";b.className="area-chip"+(selectedArea===value?" active":"");b.textContent=label;b.dataset.areaFilter=value;container.appendChild(b)};makeChip("همه مناطق","__all__");Object.keys(counts).sort((x,y)=>x.localeCompare(y,"fa")).forEach(a=>makeChip(a+" ("+fa(counts[a])+")",a));if(selectedArea!=="__all__"&&!counts[selectedArea])selectedArea="__all__"}
+$("areaFilters").addEventListener("click",e=>{const b=e.target.closest?e.target.closest("button[data-area-filter]"):null;if(!b)return;selectedArea=b.dataset.areaFilter;render()});
+$("viewTabs").addEventListener("click",e=>{const b=e.target.closest?e.target.closest("button[data-view]"):null;if(!b)return;selectedView=b.dataset.view;render()});
+const PHONE_RE=/(?:\+?98|0098|0)?9[\s\-]?\d{2}[\s\-]?\d{3}[\s\-]?\d{4}/g;
+function normalizePhone(raw){let num=raw.replace(/[\s\-]/g,"");num=num.replace(/^(\+?98|0098)/,"0");if(!num.startsWith("0"))num="0"+num;return num}
+function valueAfterLabel(text,labels){const lines=text.split(/\n+/);for(let i=0;i<lines.length;i++){const line=lines[i].trim();for(const label of labels){const re=new RegExp("^"+label+"\\s*[:：]?\\s*(.*)$"),m=line.match(re);if(m){let val=m[1].trim();if(!val&&i+1<lines.length)val=lines[i+1].trim();return val}}}return""}
+function extractName(text){let v=valueAfterLabel(text,["نام و نام خانوادگی","نام خانوادگی","نام"]);if(!v)return"";const pm=v.match(PHONE_RE);if(pm)v=v.slice(0,pm.index).trim();v=v.replace(/[-–—:،,|]+$/g,"").trim();if(/\d/.test(v))return"";if(v.length<2||v.length>60)return"";return v}
+function extractPhones(text){const t=normalizeDigits(text),labeled=valueAfterLabel(t,["همراه","تلفن همراه","موبایل","شماره همراه","تلفن"]),source=labeled||t,matches=source.match(PHONE_RE)||[],seen=new Set(),result=[];for(const m of matches){const p=normalizePhone(m);if(!seen.has(p)){seen.add(p);result.push(p)}}return result}
+function extractAddress(text){let v=valueAfterLabel(text,["آدرس","نشانی","آدرس کامل"]);if(!v)return"";return v.replace(/\s{2,}/g," ").trim()}
+function extractArea(text,addressText){let v=valueAfterLabel(text,["منطقه","محله","ناحیه","دسته"]);if(v)return canonicalArea(splitAddressParts(v)[0].trim().slice(0,40));if(addressText){const inf=inferAreaFromAddress(addressText);if(inf)return inf}const inf2=inferAreaFromAddress(text);if(inf2)return inf2;return""}
+function parseText(raw){const t=normalizeDigits(raw),address=extractAddress(t);return{name:extractName(t),phones:extractPhones(t),address:address,area:extractArea(t,address)}}
+function appendPreviewLine(label,value){const preview=$("preview"),b=document.createElement("b");b.textContent=label+" ";preview.appendChild(b);if(value)preview.appendChild(document.createTextNode(value));else{const span=document.createElement("span");span.className="missing";span.textContent="تشخیص داده نشد";preview.appendChild(span)}preview.appendChild(document.createElement("br"))}
+function updatePreview(){const raw=$("rawText").value,preview=$("preview");preview.replaceChildren();if(!raw.trim())return;const r=parseText(raw);appendPreviewLine("نام:",r.name);appendPreviewLine("شماره:",r.phones.length?r.phones.join(" - "):"");appendPreviewLine("منطقه:",r.area);appendPreviewLine("آدرس:",r.address)}
+function detectAndFill(){const raw=$("rawText").value;if(!raw.trim()){$("autoNotice").textContent="لطفاً ابتدا متن را وارد کنید.";return}const r=parseText(raw);if(!r.name&&!r.phones.length&&!r.address&&!r.area){$("autoNotice").textContent="نام، شماره یا آدرسی تشخیص داده نشد.";return}if(r.name)$("name").value=r.name;if(r.phones.length)$("phone").value=r.phones.join(" - ");if(r.area)$("area").value=r.area;if(r.address)$("address").value=r.address;const parts=[];if(r.name)parts.push("✓ نام");if(r.phones.length)parts.push("✓ شماره ("+fa(r.phones.length)+")");if(r.area)parts.push("✓ منطقه: "+r.area);if(r.address)parts.push("✓ آدرس");$("autoNotice").textContent="تشخیص انجام شد: "+parts.join(" | ")}
+async function copyPhoneAddress(){const phone=$("phone").value.trim(),address=$("address").value.trim();if(!phone&&!address){$("autoNotice").textContent="شماره یا آدرسی در فرم وجود ندارد.";return}const text=[phone,address].filter(Boolean).join("\n");try{await navigator.clipboard.writeText(text);$("autoNotice").textContent="شماره و آدرس کپی شد ✓"}catch(e){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("autoNotice").textContent="شماره و آدرس کپی شد ✓"}catch(err){$("autoNotice").textContent="کپی ممکن نیست."}document.body.removeChild(ta)}}
+function clearAutoText(){$("rawText").value="";$("preview").replaceChildren();$("autoNotice").textContent="";$("rawText").focus()}
+$("rawText").addEventListener("input",updatePreview);$("detectBtn").addEventListener("click",detectAndFill);$("copyBtn").addEventListener("click",copyPhoneAddress);$("clearBtn").addEventListener("click",clearAutoText);
+$("exampleBtn").addEventListener("click",()=>{$("rawText").value="نام: علی رضایی\nهمراه: 09123456789\nمنطقه: اقبال\nآدرس: مشهد، بلوار پیروزی، کوچه ۱۰، پلاک ۵";updatePreview();$("autoNotice").textContent="متن نمونه گذاشته شد؛ حالا «تشخیص و پر کردن فرم» را بزنید."});
+const geoCache={};
+async function geocodeAddress(address){if(geoCache[address])return geoCache[address];const url="https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ir&q="+encodeURIComponent(address);const res=await fetch(url,{headers:{"Accept":"application/json"}});if(!res.ok)throw new Error("geocode failed");const data=await res.json();if(!data||!data.length)throw new Error("not found");const loc={lat:parseFloat(data[0].lat),lng:parseFloat(data[0].lon)};geoCache[address]=loc;return loc}
+async function openBalad(address){if(!address)return;const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),notice=$("autoNotice");let loc=null;try{if(notice)notice.textContent="در حال پیدا کردن موقعیت آدرس...";loc=await geocodeAddress(address)}catch(e){loc=null}if(loc){const lat=loc.lat.toFixed(6),lng=loc.lng.toFixed(6),baladWebDir="https://balad.ir/directions?destination="+encodeURIComponent(lat+","+lng),baladWebRoute="https://balad.ir/route?destination="+encodeURIComponent(lat+","+lng);if(!isMobile){window.open(baladWebDir,"_blank","noopener");return}window.location.href=baladWebDir;setTimeout(()=>{if(!document.hidden)window.location.href=baladWebRoute},1500);return}const searchUrl="https://balad.ir/search?query="+encodeURIComponent(address);if(!isMobile){window.open(searchUrl,"_blank","noopener")}else{window.location.href=searchUrl}}
+async function openGoogleMaps(address){if(!address)return;const isMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent),notice=$("autoNotice");let loc=null;try{if(notice)notice.textContent="در حال پیدا کردن موقعیت آدرس...";loc=await geocodeAddress(address)}catch(e){loc=null}if(loc){const lat=loc.lat.toFixed(6),lng=loc.lng.toFixed(6),gDir="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(lat+","+lng);if(!isMobile){window.open(gDir,"_blank","noopener")}else{window.location.href=gDir}return}const gSearch="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(address);if(!isMobile){window.open(gSearch,"_blank","noopener")}else{window.location.href=gSearch}}
+function reverseStr(s){return String(s||"").split("").reverse().join("")}
+function phoneMatchesSearch(searchRaw,storedPhoneStr){const raw=stripInvisible(String(searchRaw==null?"":searchRaw)).trim();if(!raw)return true;const queryDigits=normalizeDigits(raw).replace(/[^\d]/g,"");if(queryDigits.length<3)return false;const qCanon=canonicalIranianPhone(raw),qRevDigits=reverseStr(queryDigits),qRevCanon=canonicalIranianPhone(qRevDigits),candidates=[],whole=canonicalIranianPhone(storedPhoneStr);if(whole)candidates.push(whole);String(storedPhoneStr||"").split(/\s+-\s+/).forEach(function(part){const c=canonicalIranianPhone(part);if(c&&candidates.indexOf(c)===-1)candidates.push(c)});return candidates.some(function(stored){if(!stored)return false;if(stored.includes(qCanon)||qCanon.includes(stored))return true;const sNoZero=stored.replace(/^0/,""),qNoZero=qCanon.replace(/^0/,"");if(sNoZero&&qNoZero&&(sNoZero.includes(qNoZero)||qNoZero.includes(sNoZero)))return true;const sSuffix=stored.length>10?stored.slice(-10):stored,qSuffix=qCanon.length>10?qCanon.slice(-10):qCanon;if(qSuffix.length>=4&&(sSuffix.includes(qSuffix)||qSuffix.includes(sSuffix)))return true;if(queryDigits.length>=10){if(stored.includes(qRevCanon)||qRevCanon.includes(stored))return true;const storedVariants=[stored,sNoZero,"98"+sNoZero,"0098"+sNoZero];for(const v of storedVariants){const rv=reverseStr(v);if(queryDigits===rv||queryDigits.includes(rv)||rv.includes(queryDigits))return true}}return false})}
+function isDuplicate(phoneStr,excludeId){const phones=normalizePhonesField(phoneStr).split(/\s*-\s*/).map(p=>p.trim()).filter(Boolean);return contacts.some(c=>{if(excludeId&&c.id===excludeId)return false;const cPhones=normalizePhonesField(c.phone).split(/\s*-\s*/).map(p=>p.trim()).filter(Boolean);return phones.some(p=>cPhones.includes(p))})}
+function makeActionButton(action,id,label,className,disabled){const btn=document.createElement("button");btn.type="button";btn.className=className;btn.dataset.action=action;btn.dataset.id=id;btn.textContent=label;btn.disabled=!!disabled;return btn}
+function buildContactCard(c){const finished=isFinished(c),article=document.createElement("article");article.className="contact"+(finished?" finished-card":"");const h3=document.createElement("h3");h3.textContent=c.name||"";article.appendChild(h3);const statusBadge=document.createElement("span");statusBadge.className="status-badge "+(finished?"status-finished":"status-active");statusBadge.textContent=finished?("✔ خاتمه‌یافته"+(c.finishedAt?" • "+formatDateFa(c.finishedAt):"")):"● فعال";article.appendChild(statusBadge);const area=getContactArea(c),badge=document.createElement("button");badge.type="button";badge.className="area-badge";badge.dataset.areaFilter=area;badge.textContent="📍 منطقه: "+area;article.appendChild(badge);const detail=document.createElement("div");detail.className="detail";const phones=String(c.phone||"").split(/\s*-\s*/).filter(Boolean);if(phones.length){phones.forEach((p,idx)=>{const a=document.createElement("a");a.href="tel:"+encodeURIComponent(p);a.style.color="#047857";a.style.textDecoration="none";a.textContent="☎ "+p;detail.appendChild(a);if(idx<phones.length-1)detail.appendChild(document.createElement("br"))})}else detail.appendChild(document.createTextNode("☎ شماره‌ای ثبت نشده"));const parts=splitAddressParts(c.address||"");if(parts.length){parts.forEach(part=>{const line=document.createElement("span");line.className="addr-part";line.textContent=part;detail.appendChild(line)})}else{const line=document.createElement("span");line.className="addr-part";line.textContent="آدرسی ثبت نشده است.";detail.appendChild(line)}article.appendChild(detail);const actions=document.createElement("div");actions.className="actions";const call=document.createElement("a");call.className="call";call.href="tel:"+encodeURIComponent(phones[0]||"");call.textContent="📞 تماس";actions.appendChild(call);if(!finished)actions.appendChild(makeActionButton("finish",c.id,"✔ خاتمه‌یافته","finish-btn",false));else actions.appendChild(makeActionButton("restore",c.id,"↩ برگشت به فعال","restore-btn",false));const hasAddr=!!c.address;actions.appendChild(makeActionButton("balad",c.id,"🧭 بلد","map",!hasAddr));actions.appendChild(makeActionButton("gmap",c.id,"🧭 گوگل مپ","gmap",!hasAddr));actions.appendChild(makeActionButton("edit",c.id,"✏️ ویرایش","secondary",false));actions.appendChild(makeActionButton("delete",c.id,"🗑 حذف","danger",false));article.appendChild(actions);return article}
+function render(){if(!isUnlocked)return;refreshAreaList();renderAreaFilters();const total=contacts.length,activeCount=contacts.filter(c=>!isFinished(c)).length,finishedCount=total-activeCount;$("cntAll").textContent="("+fa(total)+")";$("cntActive").textContent="("+fa(activeCount)+")";$("cntFinished").textContent="("+fa(finishedCount)+")";document.querySelectorAll("#viewTabs .view-tab").forEach(b=>{b.classList.toggle("active",b.dataset.view===selectedView)});const rawQ=$("search").value.trim(),q=rawQ.toLocaleLowerCase(),qNorm=normalizeAreaText(q),shown=contacts.filter(c=>{const areaName=getContactArea(c),nameMatch=String(c.name||"").toLocaleLowerCase().includes(q),areaMatch=areaName.toLocaleLowerCase().includes(q)||normalizeAreaText(areaName).includes(qNorm)||String(c.address||"").toLocaleLowerCase().includes(q)||normalizeAreaText(c.address||"").includes(qNorm),phoneMatch=phoneMatchesSearch(rawQ,c.phone),areaFilterOk=selectedArea==="__all__"||areaName===selectedArea;let viewOk=true;if(selectedView==="active")viewOk=!isFinished(c);else if(selectedView==="finished")viewOk=isFinished(c);return viewOk&&areaFilterOk&&(nameMatch||areaMatch||phoneMatch)});$("count").textContent=fa(total)+" مخاطب • "+fa(activeCount)+" فعال • "+fa(finishedCount)+" خاتمه‌یافته";const list=$("list");list.replaceChildren();if(!shown.length){const empty=document.createElement("div");empty.className="panel empty";if(!total)empty.textContent="هنوز مخاطبی ثبت نشده است. از فرم بالا اولین مخاطب را اضافه کنید.";else if(selectedView==="finished")empty.textContent="در لیست خاتمه‌یافته چیزی وجود ندارد. با دکمه «خاتمه‌یافته» کنار تماس، مخاطب را به این‌جا منتقل کنید.";else if(selectedView==="active")empty.textContent="مخاطب فعالی پیدا نشد.";else empty.textContent="مخاطبی با این مشخصات پیدا نشد.";list.appendChild(empty);return}const groups=new Map();shown.forEach(c=>{const a=getContactArea(c);if(!groups.has(a))groups.set(a,[]);groups.get(a).push(c)});const keys=Array.from(groups.keys()).sort((x,y)=>x.localeCompare(y,"fa"));keys.forEach(areaName=>{const head=document.createElement("div");head.className="group-title";const s1=document.createElement("span"),prefix=selectedView==="finished"?"✔ خاتمه‌یافته • ":"";s1.textContent="📍 "+prefix+areaName;const s2=document.createElement("span");s2.textContent=fa(groups.get(areaName).length)+" مخاطب";head.appendChild(s1);head.appendChild(s2);list.appendChild(head);groups.get(areaName).forEach(c=>list.appendChild(buildContactCard(c)))})}
+$("list").addEventListener("click",async e=>{
+  const areaBtn=e.target.closest?e.target.closest("button[data-area-filter]"):null;
+  if(areaBtn){selectedArea=areaBtn.dataset.areaFilter;render();return}
+  const btn=e.target.closest?e.target.closest("button[data-action]"):null;if(!btn||btn.disabled)return;
+  const id=btn.dataset.id,action=btn.dataset.action,c=contacts.find(x=>x.id===id);if(!c)return;
+  if(action==="edit")editContact(id);
+  else if(action==="delete"){if(!confirm("مخاطب «"+c.name+"» حذف شود؟"))return;contacts=contacts.filter(x=>x.id!==id);await saveAll();render();if($("editId").value===id)resetForm()}
+  else if(action==="finish"){
+    if(!confirm("«"+c.name+"» خاتمه‌یافته شود و مستقیم به لیست خاتمه‌یافته برود؟"))return;
+    contacts=contacts.map(x=>x.id===id?Object.assign({},x,{status:"finished",finishedAt:new Date().toISOString()}):x);
+    selectedView="finished";selectedArea="__all__";$("search").value="";
+    await saveAll();render();
+  }
+  else if(action==="restore"){
+    contacts=contacts.map(x=>x.id===id?Object.assign({},x,{status:"active",finishedAt:""}):x);
+    selectedView="active";
+    await saveAll();render();
+  }
+  else if(action==="balad")openBalad(c.address);
+  else if(action==="gmap")openGoogleMaps(c.address);
+});
+$("phone").addEventListener("paste",()=>{setTimeout(()=>{const el=$("phone"),cleaned=stripInvisible(el.value);el.value=normalizePhonesField(cleaned)||cleaned},0)});
+$("phone").addEventListener("blur",()=>{const el=$("phone"),cleaned=stripInvisible(el.value);el.value=normalizePhonesField(cleaned)||cleaned});
+$("search").addEventListener("paste",e=>{const cd=e.clipboardData||window.clipboardData;if(!cd)return;const text=cd.getData("text")||"";if(!text)return;const cleaned=stripInvisible(text),digits=normalizeDigits(cleaned).replace(/[^\d]/g,"");if(digits.length>=7&&/^[+\d\s\-()۰-۹٠-٩]+$/.test(cleaned.trim())){e.preventDefault();$("search").value=canonicalIranianPhone(cleaned);render()}});
+$("search").addEventListener("input",()=>{const el=$("search");let v=stripInvisible(el.value);if(v!==el.value)el.value=v;const trimmed=v.trim(),digits=normalizeDigits(trimmed).replace(/[^\d]/g,"");if(trimmed.startsWith("+")&&digits.length>=12&&digits.startsWith("98"))el.value=canonicalIranianPhone(trimmed);else if(digits.length===14&&digits.startsWith("0098"))el.value=canonicalIranianPhone(trimmed);else if(digits.length===12&&digits.startsWith("98")&&/^[+\d\s\-()]+$/.test(trimmed))el.value=canonicalIranianPhone(trimmed);render()});
+$("contactForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("name").value.trim(),phone=normalizePhonesField($("phone").value.trim()),area=canonicalArea($("area").value.trim()),address=$("address").value.trim();if(!name||!phone)return;$("phone").value=phone;const id=$("editId").value;if(isDuplicate(phone,id||null)){$("notice").textContent="⚠ این شماره قبلاً ثبت شده است.";return}if(id){contacts=contacts.map(c=>c.id===id?Object.assign({},c,{name:name,phone:phone,area:area,address:address}):c)}else{const newId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random();contacts.unshift({id:newId,name:name,phone:phone,area:area,address:address,status:"active",finishedAt:""})}const saved=await saveAll();$("notice").textContent=saved?"اطلاعات ذخیره شد.":"ذخیره‌سازی ممکن نیست؛ فضای مرورگر را بررسی کنید.";resetForm();render()});
+function editContact(id){const c=contacts.find(x=>x.id===id);if(!c)return;$("editId").value=c.id;$("name").value=c.name;$("phone").value=c.phone;$("area").value=getContactArea(c)==="بدون منطقه"?(c.area||""):getContactArea(c);$("address").value=c.address||"";$("formTitle").textContent="✏️ ویرایش مخاطب";$("saveBtn").textContent="💾 ذخیره تغییرات";$("cancelEdit").style.display="block";$("notice").textContent="";window.scrollTo({top:0,behavior:"smooth"})}
+function resetForm(){$("contactForm").reset();$("editId").value="";$("formTitle").textContent="➕ افزودن مخاطب جدید";$("saveBtn").textContent="💾 ذخیره مخاطب";$("cancelEdit").style.display="none"}
+$("cancelEdit").addEventListener("click",resetForm);
+const bioPanelEl=$("bioPanel");
+if(bioPanelEl)bioPanelEl.addEventListener("toggle",()=>{if(bioPanelEl.open)renderBioStatus()});
+try{const rawSettings=localStorage.getItem(SETTINGS_KEY);settings=rawSettings?JSON.parse(rawSettings):null}catch(e){settings=null}
+updateLockMode();
+if(!window.crypto||!crypto.subtle){$("lockNotice").textContent="این مرورگر یا محیط، رمزگذاری امن WebCrypto را پشتیبانی نمی‌کند و برنامه قفل نخواهد شد.";$("unlockBtn").disabled=true}else{setTimeout(()=>$("lockPassword").focus(),50)}
+</script>
+</body>
+</html>
